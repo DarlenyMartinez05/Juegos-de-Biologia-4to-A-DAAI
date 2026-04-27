@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memoria USB · ARN</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--black:#080808;--silver:#d8d8e8;--silver-bright:#f0f0ff;--silver-dark:#8888a0;--pink:#f472b6;--pink-light:#fce7f3;--pink-dark:#be185d;--purple:#c084fc;--purple-dim:#7c3aed;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--black);color:var(--silver);font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;position:relative;}
+.sparkles-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.sp{position:absolute;animation:twinkle var(--d,3s) ease-in-out infinite;animation-delay:var(--delay,0s);opacity:0;}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(0.5) rotate(0deg)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
+.wrapper{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:20px 16px 80px;}
+header{text-align:center;padding:36px 20px 28px;position:relative;}
+.deco-border{position:relative;border:1.5px solid #444;border-radius:32px;padding:32px 20px 28px;background:linear-gradient(160deg,#141414 0%,#0a0a0a 100%);box-shadow:inset 0 0 60px #00000088;overflow:visible;}
+.deco-border::before{content:'';position:absolute;inset:5px;border:1px solid #333;border-radius:28px;pointer-events:none;opacity:0.5;}
+.bow{position:absolute;top:-30px;right:16px;font-size:50px;filter:drop-shadow(0 0 10px #f472b688);animation:bowbounce 3s ease-in-out infinite;}
+@keyframes bowbounce{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(5deg) scale(1.05)}}
+.corner-heart{position:absolute;font-size:20px;filter:drop-shadow(0 0 6px #f472b6);animation:hb 1.4s ease-in-out infinite;}
+@keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.corner-heart.tl{top:14px;left:18px;}
+.corner-heart.bl{bottom:12px;left:24px;}
+.corner-heart.bc{bottom:-14px;left:50%;transform:translateX(-50%);}
+.group-badge{font-size:11px;font-weight:700;letter-spacing:4px;color:var(--pink);text-transform:uppercase;margin-bottom:10px;filter:drop-shadow(0 0 6px var(--pink));}
+.metallic-title{font-weight:900;font-size:clamp(30px,8vw,62px);background:linear-gradient(180deg,#ffffff 0%,#c8c8dc 30%,#888898 60%,#d8d8ee 80%,#ffffff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:3px;line-height:1.1;filter:drop-shadow(0 2px 8px #00000099);}
+.metallic-sub{font-weight:900;font-size:clamp(14px,3vw,22px);background:linear-gradient(180deg,#e9d5ff 0%,#c084fc 40%,#7c3aed 80%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:2px;margin-top:4px;}
+.subtitle-small{font-size:12px;color:var(--silver-dark);letter-spacing:2px;margin-top:10px;}
+.names-row{font-size:13px;font-weight:700;color:var(--silver-dark);letter-spacing:1px;margin-top:6px;}
+.tabs{display:flex;gap:10px;justify-content:center;margin:28px 0 22px;flex-wrap:wrap;}
+.tab-btn{font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--silver-dark);background:#111;color:var(--silver-dark);cursor:pointer;letter-spacing:1px;transition:all 0.2s;}
+.tab-btn:hover{border-color:var(--purple);color:var(--purple);box-shadow:0 0 16px #c084fc66;}
+.tab-btn.active{background:linear-gradient(135deg,#c084fc,#7c3aed);color:#fff;border-color:transparent;box-shadow:0 0 20px #c084fc55;}
+.section{display:none;}.section.active{display:block;}
+.card{background:linear-gradient(160deg,#141414,#0c0c0c);border:1.5px solid #2a2a2a;border-radius:20px;padding:28px 22px;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:20%;right:20%;height:1.5px;background:linear-gradient(90deg,transparent,var(--purple),var(--silver),var(--purple),transparent);opacity:0.7;}
+.card-title{font-weight:900;font-size:15px;background:linear-gradient(90deg,#ffffff,#e9d5ff,#f9a8d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:2px;margin-bottom:20px;text-transform:uppercase;}
+.explore-grid{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start;}
+@media(max-width:580px){.explore-grid{grid-template-columns:1fr;}}
+canvas#arnCanvas{border:1.5px solid #2a2a2a;border-radius:16px;background:#050505;width:100%;max-width:220px;height:auto;display:block;}
+.part-buttons{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.part-btn{font-family:'Nunito',sans-serif;font-weight:700;font-size:12px;padding:10px 14px;background:#111;border:1.5px solid #222;border-radius:12px;color:var(--silver-dark);cursor:pointer;text-align:left;transition:all 0.18s;display:flex;align-items:center;gap:8px;}
+.part-btn:hover,.part-btn.active{border-color:var(--purple);color:#e9d5ff;background:#130a1f;box-shadow:0 0 10px #c084fc22;}
+.pbdot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.info-box{background:#0a0a0a;border:1.5px solid #1f1f1f;border-left:3px solid var(--purple);border-radius:12px;padding:14px 16px;min-height:130px;}
+.info-title{font-weight:900;font-size:13px;background:linear-gradient(90deg,#e9d5ff,#ffffff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;letter-spacing:1px;}
+.info-text{font-size:12px;color:var(--silver-dark);line-height:1.8;}
+.info-text .hl{color:var(--purple);font-weight:700;}
+.info-default{font-size:12px;color:#444;text-align:center;padding-top:30px;}
+.tipos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:10px;}
+.tipo-card{background:#0f0a18;border:1.5px solid #2a1a3a;border-radius:14px;padding:14px 16px;cursor:pointer;transition:all 0.18s;}
+.tipo-card:hover,.tipo-card.active{border-color:var(--purple);background:#150d25;box-shadow:0 0 12px #c084fc22;}
+.tipo-icon{font-size:28px;margin-bottom:8px;}
+.tipo-name{font-weight:900;font-size:14px;color:#e9d5ff;margin-bottom:4px;}
+.tipo-desc{font-size:11px;color:var(--silver-dark);line-height:1.6;}
+.tipo-detail{margin-top:16px;padding:14px 16px;background:#0a0514;border-left:3px solid var(--purple);border-radius:0 12px 12px 0;font-size:12px;color:var(--silver-dark);line-height:1.8;display:none;}
+.tipo-detail.visible{display:block;}
+.tipo-detail .hl{color:var(--purple);font-weight:700;}
+.build-hint{font-size:12px;color:var(--silver-dark);background:#0f0a18;border:1px solid #2a1a3a;border-left:3px solid var(--purple);border-radius:8px;padding:10px 14px;margin-bottom:20px;}
+.build-hint span{color:var(--purple);font-weight:700;}
+.bases-tray{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;}
+.base-chip{font-weight:900;font-size:18px;width:56px;height:52px;border-radius:14px;cursor:grab;user-select:none;display:flex;align-items:center;justify-content:center;border:2px solid;transition:transform 0.15s,box-shadow 0.15s;letter-spacing:1px;font-family:'Nunito',sans-serif;}
+.base-chip:hover{transform:translateY(-4px) scale(1.08);}
+.base-chip:active{cursor:grabbing;transform:scale(0.94);}
+.chip-A{background:#1a0814;color:#f472b6;border-color:#f472b6;box-shadow:0 0 10px #f472b644;}
+.chip-U{background:#130a1f;color:#c084fc;border-color:#c084fc;box-shadow:0 0 10px #c084fc44;}
+.chip-G{background:#0a1520;color:#60a5fa;border-color:#60a5fa;box-shadow:0 0 10px #60a5fa44;}
+.chip-C{background:#0a1a0c;color:#4ade80;border-color:#4ade80;box-shadow:0 0 10px #4ade8044;}
+.strand-area{display:flex;flex-direction:column;gap:12px;align-items:center;}
+.strand-row{display:flex;align-items:center;gap:8px;}
+.strand-given{width:54px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;border:2px solid;font-family:'Nunito',sans-serif;}
+.conn-hearts{font-size:10px;color:#333;display:flex;gap:2px;align-items:center;}
+.drop-zone{width:54px;height:48px;border:2px dashed #2a2a2a;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#333;transition:all 0.15s;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:900;}
+.drop-zone.drag-over{border-color:var(--purple);background:#130a1f;color:var(--purple);box-shadow:0 0 12px #c084fc33;}
+.drop-zone.correct{border-style:solid;font-weight:900;font-size:20px;}
+.drop-zone.wrong{border-style:solid;border-color:#ff4466;background:#1a000a;color:#ff4466;animation:shake 0.3s;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.build-msg{text-align:center;margin-top:18px;font-size:13px;color:var(--silver-dark);min-height:28px;font-weight:700;}
+.build-msg.success{background:linear-gradient(90deg,#e9d5ff,#ffffff,#e9d5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:15px;filter:drop-shadow(0 0 8px #c084fc);}
+.btn-reset{display:block;margin:16px auto 0;padding:10px 28px;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;border-radius:999px;border:1.5px solid var(--silver-dark);background:transparent;color:var(--silver);cursor:pointer;letter-spacing:1px;transition:all 0.15s;}
+.btn-reset:hover{border-color:var(--purple);color:var(--purple);box-shadow:0 0 16px #c084fc66;}
+.quiz-prog{display:flex;gap:5px;margin-bottom:20px;}
+.qp-dot{flex:1;height:4px;border-radius:2px;background:#1f1f1f;transition:background 0.3s;}
+.qp-dot.done{background:linear-gradient(90deg,#c084fc,#7c3aed);}
+.qp-dot.current{background:var(--silver);}
+.q-num{font-size:11px;color:var(--silver-dark);margin-bottom:10px;letter-spacing:2px;font-weight:700;}
+.q-text{font-size:16px;font-weight:700;color:var(--silver-bright);margin-bottom:18px;line-height:1.5;}
+.q-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:480px){.q-options{grid-template-columns:1fr;}}
+.q-opt{padding:12px 14px;background:#111;border:1.5px solid #222;border-radius:12px;color:var(--silver-dark);font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;cursor:pointer;text-align:left;transition:all 0.15s;line-height:1.4;}
+.q-opt:hover:not(:disabled){border-color:var(--purple);color:#e9d5ff;background:#130a1f;}
+.q-opt.correct{border-color:#4ade80;background:#0a1a0c;color:#86efac;}
+.q-opt.wrong{border-color:#f472b6;background:#1a0814;color:#f9a8d4;}
+.q-exp{margin-top:14px;padding:12px 16px;background:#0f0812;border-left:3px solid var(--purple);border-radius:0 10px 10px 0;font-size:12px;color:var(--silver-dark);line-height:1.7;display:none;}
+.q-exp .em{color:var(--purple);font-weight:700;}
+.q-next{margin-top:14px;padding:10px 28px;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;border-radius:999px;background:linear-gradient(135deg,#c084fc,#7c3aed);color:#fff;border:none;cursor:pointer;display:none;letter-spacing:1px;box-shadow:0 0 16px #c084fc55;transition:transform 0.1s;}
+.q-next:hover{transform:scale(1.04);}
+.result-wrap{text-align:center;padding:36px 10px;}
+.result-num{font-weight:900;font-size:72px;background:linear-gradient(180deg,#ffffff 0%,#e9d5ff 40%,#c084fc 80%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 16px #c084fc88);line-height:1;}
+.result-label{font-size:11px;color:var(--silver-dark);letter-spacing:3px;margin-top:6px;}
+.result-bar{height:6px;background:#1a1a1a;border-radius:3px;max-width:260px;margin:20px auto;overflow:hidden;}
+.result-fill{height:100%;background:linear-gradient(90deg,#c084fc,#7c3aed);border-radius:3px;transition:width 1.2s ease;box-shadow:0 0 8px #c084fc;}
+.result-msg{font-size:15px;font-weight:700;color:var(--silver);margin-top:8px;line-height:1.4;}
+.result-hearts{font-size:22px;margin-top:10px;animation:hb 1s ease-in-out infinite;}
+.btn-retry{margin-top:24px;padding:12px 36px;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;border-radius:999px;background:linear-gradient(135deg,#c084fc,#7c3aed);color:#fff;border:none;cursor:pointer;box-shadow:0 0 20px #c084fc55;letter-spacing:1px;transition:transform 0.15s;}
+.btn-retry:hover{transform:scale(1.05);}
+.footer{text-align:center;margin-top:50px;font-size:11px;color:#333;letter-spacing:2px;}
+.footer span{color:var(--purple);}
+</style>
+</head>
+<body>
+<div class="sparkles-bg" id="spbg"></div>
+<div class="wrapper">
+
+<header>
+  <div class="deco-border">
+    <div class="bow">🎀</div>
+    <div class="corner-heart tl">🤍</div>
+    <div class="corner-heart bl">💜</div>
+    <div class="group-badge">✦ GRUPO #1 · BIOLOGÍA · 4TO A INFORMÁTICA ✦</div>
+    <div class="metallic-title">MEMORIA USB</div>
+    <div class="metallic-title" style="font-size:clamp(26px,6vw,52px);">· ARN ·</div>
+    <div class="metallic-sub">LABORATORIO INTERACTIVO</div>
+    <div class="subtitle-small">ÁCIDO RIBONUCLEICO — 2026</div>
+    <div style="margin-top:16px;display:flex;flex-direction:column;gap:6px;">
+      <div class="names-row">🩷 DARLENY MARTINEZ &nbsp;·&nbsp; 🤍 DANNA CASTILLO &nbsp;·&nbsp; 💜 SEYDI FELIZ</div>
+      <div class="names-row">🤍 KIMBERLY ANDRÉ &nbsp;·&nbsp; 🩷 BELINDA FLORENTINO</div>
+    </div>
+    <div class="corner-heart bc">💜</div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('explorar',this)">🔬 EXPLORAR</button>
+  <button class="tab-btn" onclick="switchTab('tipos',this)">🧬 TIPOS DE ARN</button>
+  <button class="tab-btn" onclick="switchTab('build',this)">🧩 CONSTRUIR</button>
+  <button class="tab-btn" onclick="switchTab('quiz',this)">📝 QUIZ</button>
+</div>
+
+<div id="explorar" class="section active">
+  <div class="card">
+    <div class="card-title">🧬 Estructura del ARN — Selecciona una parte</div>
+    <div class="explore-grid">
+      <div><canvas id="arnCanvas" width="220" height="360"></canvas></div>
+      <div>
+        <div class="part-buttons">
+          <button class="part-btn" onclick="showInfo('cadena',this)"><span class="pbdot" style="background:#c084fc"></span>CADENA SIMPLE</button>
+          <button class="part-btn" onclick="showInfo('AU',this)"><span class="pbdot" style="background:#f472b6"></span>PAR A — U (ARN)</button>
+          <button class="part-btn" onclick="showInfo('GC',this)"><span class="pbdot" style="background:#60a5fa"></span>PAR G — C</button>
+          <button class="part-btn" onclick="showInfo('ribosa',this)"><span class="pbdot" style="background:#4ade80"></span>RIBOSA</button>
+          <button class="part-btn" onclick="showInfo('uracilo',this)"><span class="pbdot" style="background:#fbbf24"></span>URACILO vs TIMINA</button>
+          <button class="part-btn" onclick="showInfo('difadn',this)"><span class="pbdot" style="background:#f9a8d4"></span>ARN vs ADN</button>
+        </div>
+        <div class="info-box" id="infoBox">
+          <div class="info-default">💜 Haz clic en una parte para ver la información</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="tipos" class="section">
+  <div class="card">
+    <div class="card-title">💜 Tipos de ARN — Haz clic para ver detalles</div>
+    <div class="tipos-grid">
+      <div class="tipo-card" onclick="showTipo('mARN',this)">
+        <div class="tipo-icon">📜</div>
+        <div class="tipo-name">ARN mensajero</div>
+        <div class="tipo-desc">Lleva la información genética del ADN al ribosoma</div>
+      </div>
+      <div class="tipo-card" onclick="showTipo('rARN',this)">
+        <div class="tipo-icon">⚙️</div>
+        <div class="tipo-name">ARN ribosómico</div>
+        <div class="tipo-desc">Forma parte estructural de los ribosomas</div>
+      </div>
+      <div class="tipo-card" onclick="showTipo('tARN',this)">
+        <div class="tipo-icon">🔗</div>
+        <div class="tipo-name">ARN de transferencia</div>
+        <div class="tipo-desc">Transporta aminoácidos al ribosoma</div>
+      </div>
+      <div class="tipo-card" onclick="showTipo('hnARN',this)">
+        <div class="tipo-icon">🧪</div>
+        <div class="tipo-name">ARN heterogéneo nuclear</div>
+        <div class="tipo-desc">Precursor del ARN mensajero maduro</div>
+      </div>
+      <div class="tipo-card" onclick="showTipo('miARN',this)">
+        <div class="tipo-icon">🔬</div>
+        <div class="tipo-name">microARN</div>
+        <div class="tipo-desc">Regula la expresión génica</div>
+      </div>
+      <div class="tipo-card" onclick="showTipo('siARN',this)">
+        <div class="tipo-icon">🚫</div>
+        <div class="tipo-name">ARN de interferencia</div>
+        <div class="tipo-desc">Silencia genes específicos</div>
+      </div>
+    </div>
+    <div class="tipo-detail" id="tipoDetail"></div>
+  </div>
+</div>
+
+<div id="build" class="section">
+  <div class="card">
+    <div class="card-title">💜 Completa la cadena de ARN complementaria</div>
+    <div class="build-hint">
+      💡 <span>INSTRUCCIÓN:</span> Arrastra la base de ARN correcta al espacio vacío.<br>
+      Recuerda: <span>A → U</span> &nbsp;|&nbsp; <span>T → A</span> &nbsp;|&nbsp; <span>G → C</span> &nbsp;|&nbsp; <span>C → G</span><br>
+      <span>★ Se transcribe ADN → ARN. La Timina se convierte en Uracilo ★</span>
+    </div>
+    <div class="bases-tray" id="basesTray">
+      <div class="base-chip chip-A" draggable="true" data-base="A">A</div>
+      <div class="base-chip chip-U" draggable="true" data-base="U">U</div>
+      <div class="base-chip chip-G" draggable="true" data-base="G">G</div>
+      <div class="base-chip chip-C" draggable="true" data-base="C">C</div>
+    </div>
+    <div class="strand-area" id="strandArea"></div>
+    <div class="build-msg" id="buildMsg">💜 0 / 6 bases completadas</div>
+    <button class="btn-reset" onclick="initBuild()">🔄 Reiniciar</button>
+  </div>
+</div>
+
+<div id="quiz" class="section">
+  <div class="card">
+    <div class="card-title">💜 Evaluación — ¿Cuánto sabes del ARN?</div>
+    <div id="quizInner"></div>
+  </div>
+</div>
+
+<div class="footer">✦ <span>MEMORIA USB · ARN</span> · GRUPO #1 · BIOLOGÍA 2026 ✦</div>
+</div>
+
+<script>
+(function(){
+  var c=document.getElementById('spbg');
+  var syms=['✦','✧','⋆','*','✩','·','❋'];
+  for(var i=0;i<30;i++){
+    var s=document.createElement('div');
+    s.className='sp';
+    s.textContent=syms[Math.floor(Math.random()*syms.length)];
+    s.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;--d:'+(2+Math.random()*4)+'s;--delay:'+Math.random()*5+'s;font-size:'+(8+Math.random()*14)+'px;color:'+(Math.random()>0.5?'#c084fc':'#d8d8e8')+';';
+    c.appendChild(s);
+  }
+})();
+
+function switchTab(id,btn){
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+var cvs=document.getElementById('arnCanvas');
+var ctx=cvs.getContext('2d');
+var frame=0;
+var arnSeq=['A','U','G','C','A','G','U','C','A','U','G','C'];
+var colB={A:'#f472b6',U:'#c084fc',G:'#60a5fa',C:'#4ade80'};
+
+function rr(ctx,x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+}
+
+function drawARN(t){
+  ctx.clearRect(0,0,220,360);
+  var cx=110,amp=70,rows=12,rh=28,sy=14;
+  ctx.save();
+  ctx.strokeStyle='rgba(192,132,252,0.4)';
+  ctx.lineWidth=3;ctx.lineCap='round';
+  ctx.beginPath();
+  for(var i=0;i<rows;i++){
+    var y=sy+i*rh+rh/2;
+    var ph=(t*0.016)+i*0.55;
+    var x=cx+Math.sin(ph)*amp*0.6;
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }
+  ctx.stroke();ctx.restore();
+  for(var i=0;i<rows;i++){
+    var y=sy+i*rh+rh/2;
+    var ph=(t*0.016)+i*0.55;
+    var x=cx+Math.sin(ph)*amp*0.6;
+    var base=arnSeq[i];
+    ctx.save();
+    ctx.fillStyle=colB[base]+'28';ctx.strokeStyle=colB[base];ctx.lineWidth=1.5;
+    rr(ctx,x-15,y-10,30,20,6);ctx.fill();ctx.stroke();
+    ctx.fillStyle=colB[base];ctx.font="bold 13px 'Nunito',sans-serif";
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(base,x,y+1);
+    ctx.restore();
+  }
+  ctx.save();
+  ctx.font="9px 'Nunito',sans-serif";ctx.fillStyle='#5a4a7a';
+  ctx.textAlign='center';ctx.fillText("5' \u2500\u2500\u2500\u2500 ARN \u2500\u2500\u2500\u2500 3'",110,350);
+  ctx.restore();
+  frame++;
+  requestAnimationFrame(function(){drawARN(frame);});
+}
+drawARN(0);
+
+var infoData={
+  cadena:{title:'🌀 Cadena Simple',text:'A diferencia del ADN, el ARN es una <span class="hl">cadena simple</span> (monocatenario). Puede plegarse sobre sí mismo formando estructuras secundarias. Su longitud es mucho menor que la del ADN.'},
+  AU:{title:'💗 Par A — U (Adenina · Uracilo)',text:'En el ARN, la Adenina se empareja con el <span class="hl">Uracilo (U)</span> en vez de Timina. El Uracilo forma <span class="hl">2 puentes de hidrógeno</span> con la Adenina, igual que la Timina en el ADN.'},
+  GC:{title:'💙 Par G — C (Guanina · Citosina)',text:'La Guanina se une con la Citosina mediante <span class="hl">3 puentes de hidrógeno</span>. Este par es igual en ADN y ARN. Aparece en las regiones de doble cadena del ARN plegado.'},
+  ribosa:{title:'💚 Ribosa — El azúcar del ARN',text:'El ARN contiene <span class="hl">ribosa</span> (con OH en el carbono 2\'), a diferencia del ADN que tiene <span class="hl">desoxirribosa</span>. Esa diferencia lo hace más reactivo e inestable, pero más versátil funcionalmente.'},
+  uracilo:{title:'⭐ Uracilo vs Timina',text:'El ARN usa <span class="hl">Uracilo (U)</span> donde el ADN usa Timina (T). El Uracilo carece del grupo metilo que tiene la Timina. En la transcripción: cada A del ADN → <span class="hl">U en el ARN</span>.'},
+  difadn:{title:'🩷 ARN vs ADN — Diferencias clave',text:'<b>ARN:</b> cadena simple, ribosa, Uracilo, más corto, inestable, en citoplasma y núcleo.<br><br><b>ADN:</b> doble hélice, desoxirribosa, Timina, muy largo, estable, principalmente en el núcleo.'}
+};
+
+function showInfo(key,btn){
+  document.querySelectorAll('.part-btn').forEach(function(b){b.classList.remove('active');});
+  if(btn)btn.classList.add('active');
+  var d=infoData[key];
+  document.getElementById('infoBox').innerHTML='<div class="info-title">'+d.title+'</div><div class="info-text">'+d.text+'</div>';
+}
+
+var tiposData={
+  mARN:{title:'📜 ARN mensajero (ARNm)',text:'El ARNm es el <span class="hl">intermediario</span> entre el ADN y la proteína. Se sintetiza en el núcleo por transcripción y sale al citoplasma.<br><br><b>Función:</b> llevar el <span class="hl">código genético</span> (codones) al ribosoma para la síntesis de proteínas.<br><b>Estructura:</b> lineal, con caperuza 5\' y cola poli-A 3\'.<br><b>Codón:</b> secuencia de <span class="hl">3 bases</span> que codifica un aminoácido.<br><b>Ejemplo:</b> AUG = Metionina (codón de inicio).'},
+  rARN:{title:'⚙️ ARN ribosómico (ARNr)',text:'El ARNr es el <span class="hl">más abundante</span> de todos (~80%). Forma la estructura de los ribosomas junto con proteínas.<br><br><b>Función:</b> componente estructural y catalítico del ribosoma. Participa directamente en la formación del <span class="hl">enlace peptídico</span>.<br><b>Subunidades:</b> 28S, 18S, 5.8S, 5S (eucariotas).<br><b>Ribozima:</b> el ARNr actúa como enzima (ARN catalítico).'},
+  tARN:{title:'🔗 ARN de transferencia (ARNt)',text:'El ARNt tiene forma de <span class="hl">hoja de trébol</span>. Es el "adaptador" que conecta el codón del ARNm con el aminoácido correcto.<br><br><b>Función:</b> transportar aminoácidos al ribosoma durante la <span class="hl">traducción</span>.<br><b>Anticodón:</b> secuencia de 3 bases complementaria al codón.<br><b>Tamaño:</b> ~70-90 nucleótidos.<br><b>Extremo 3\':</b> siempre termina en CCA donde se une el aminoácido.'},
+  hnARN:{title:'🧪 ARN heterogéneo nuclear (ARNhn)',text:'El ARNhn es el <span class="hl">precursor del ARNm</span>. Se forma en el núcleo por transcripción del ADN y aún contiene intrones.<br><br><b>Proceso:</b> ARNhn → procesamiento → ARNm maduro.<br><b>Splicing:</b> eliminación de <span class="hl">intrones</span> y unión de exones.<br><b>Caperuza 5\':</b> adición de 7-metilguanosina.<br><b>Cola poli-A:</b> adición de ~200 adeninas en el extremo 3\'.'},
+  miARN:{title:'🔬 microARN (miARN)',text:'Los miARN son pequeñas moléculas de <span class="hl">~22 nucleótidos</span> que regulan la expresión génica.<br><br><b>Función:</b> se unen al ARNm diana e inhiben su traducción o lo degradan.<br><b>Importancia:</b> regulan desarrollo, diferenciación, ciclo celular y apoptosis.<br><b>Implicaciones:</b> alteraciones en miARN se asocian a <span class="hl">cáncer</span> y otras enfermedades.<br><b>Descubrimiento:</b> primera descripción en 1993 (C. elegans).'},
+  siARN:{title:'🚫 ARN de interferencia (ARNsi)',text:'El ARNsi es una molécula de doble cadena de <span class="hl">~21-23 nucleótidos</span> que silencia genes específicos.<br><br><b>Función:</b> interferencia por ARN (RNAi), degrada ARNm complementario.<br><b>Mecanismo:</b> se incorpora al complejo RISC que destruye el ARNm diana.<br><b>Aplicaciones:</b> investigación genética, posibles <span class="hl">terapias génicas</span>.<br><b>Nobel 2006:</b> Andrew Fire y Craig Mello por su descubrimiento.'}
+};
+
+function showTipo(key,card){
+  document.querySelectorAll('.tipo-card').forEach(function(c){c.classList.remove('active');});
+  card.classList.add('active');
+  var d=tiposData[key];
+  var detail=document.getElementById('tipoDetail');
+  detail.innerHTML='<div class="info-title">'+d.title+'</div><div class="info-text">'+d.text+'</div>';
+  detail.className='tipo-detail visible';
+}
+
+var strands=[
+  {g:'A',a:'U'},{g:'T',a:'A'},{g:'G',a:'C'},{g:'C',a:'G'},{g:'A',a:'U'},{g:'T',a:'A'}
+];
+var cCol={A:'#f472b6',U:'#c084fc',G:'#60a5fa',C:'#4ade80'};
+var cBg={A:'#1a0814',U:'#130a1f',G:'#0a1520',C:'#0a1a0c'};
+var dnaCols={A:'#f472b6',T:'#fbbf24',G:'#60a5fa',C:'#4ade80'};
+var dnaBgs={A:'#1a0814',T:'#1a1000',G:'#0a1520',C:'#0a1a0c'};
+var draggedBase=null,locked=[],buildOk=0;
+
+function initBuild(){
+  buildOk=0;locked=new Array(strands.length).fill(false);
+  var msg=document.getElementById('buildMsg');
+  msg.textContent='💜 0 / 6 bases completadas';
+  msg.className='build-msg';
+  var area=document.getElementById('strandArea');area.innerHTML='';
+  var leg=document.createElement('div');
+  leg.style.cssText='font-size:11px;color:#666;margin-bottom:10px;text-align:center;letter-spacing:1px;';
+  leg.innerHTML='<span style="color:#8888a0">BASE ADN</span> &nbsp;→&nbsp; <span style="color:#c084fc">BASE ARN (transcripción)</span>';
+  area.appendChild(leg);
+  strands.forEach(function(s,i){
+    var row=document.createElement('div');row.className='strand-row';
+    var giv=document.createElement('div');giv.className='strand-given';
+    giv.style.cssText='background:'+dnaBgs[s.g]+';border-color:'+dnaCols[s.g]+';color:'+dnaCols[s.g]+';';
+    giv.textContent=s.g;
+    var conn=document.createElement('div');conn.className='conn-hearts';
+    conn.innerHTML='<span style="color:#555;font-size:12px;">→</span>';
+    var dz=document.createElement('div');dz.className='drop-zone';dz.id='dz'+i;dz.dataset.ans=s.a;dz.textContent='?';
+    dz.addEventListener('dragover',function(e){e.preventDefault();if(!locked[i])dz.classList.add('drag-over');});
+    dz.addEventListener('dragleave',function(){dz.classList.remove('drag-over');});
+    dz.addEventListener('drop',(function(idx,zone,ans){
+      return function(e){e.preventDefault();handleDrop(idx,zone,ans);};
+    })(i,dz,s.a));
+    row.appendChild(giv);row.appendChild(conn);row.appendChild(dz);area.appendChild(row);
+  });
+  document.querySelectorAll('.base-chip').forEach(function(c){
+    c.ondragstart=function(){draggedBase=c.dataset.base;};
+  });
+}
+
+function handleDrop(i,dz,ans){
+  dz.classList.remove('drag-over');
+  if(locked[i]||!draggedBase)return;
+  if(draggedBase===ans){
+    dz.textContent=draggedBase;
+    dz.className='drop-zone correct';
+    dz.style.cssText='border-style:solid;border-color:'+cCol[draggedBase]+';background:'+cBg[draggedBase]+';color:'+cCol[draggedBase]+';box-shadow:0 0 10px '+cCol[draggedBase]+'44;font-weight:900;font-size:20px;font-family:"Nunito",sans-serif;width:54px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;border-width:2px;';
+    locked[i]=true;buildOk++;
+    var msg=document.getElementById('buildMsg');
+    if(buildOk===strands.length){
+      msg.className='build-msg success';
+      msg.textContent='✨ ¡TRANSCRIPCIÓN COMPLETA! ARN SINTETIZADO 🎀✨';
+    } else {
+      msg.textContent='💜 '+buildOk+' / 6 bases completadas';
+    }
+  } else {
+    var orig=dz.textContent;
+    dz.textContent=draggedBase+'✗';dz.className='drop-zone wrong';
+    setTimeout(function(){dz.textContent='?';dz.className='drop-zone';},900);
+  }
+  draggedBase=null;
+}
+initBuild();
+
+var qs=[
+  {q:"¿Cuántas cadenas tiene normalmente el ARN?",opts:["Dos cadenas (doble hélice)","Una sola cadena","Tres cadenas","Cuatro cadenas"],ans:1,exp:"El ARN es <em class='em'>monocatenario</em> (una sola cadena), a diferencia del ADN que es bicatenario. Sin embargo puede plegarse sobre sí mismo."},
+  {q:"¿Qué azúcar contiene el ARN?",opts:["Desoxirribosa","Fructosa","Ribosa","Glucosa"],ans:2,exp:"El ARN contiene <em class='em'>ribosa</em>, que tiene un grupo OH en el carbono 2'. El ADN tiene desoxirribosa (sin ese OH). De ahí vienen sus nombres."},
+  {q:"¿Qué base nitrogenada usa el ARN en lugar de la Timina?",opts:["Adenina","Guanina","Citosina","Uracilo"],ans:3,exp:"El ARN usa <em class='em'>Uracilo (U)</em> en lugar de Timina (T). El Uracilo se empareja con la Adenina mediante 2 puentes de hidrógeno."},
+  {q:"¿Cuál es la función del ARN mensajero (ARNm)?",opts:["Formar los ribosomas","Transportar aminoácidos","Llevar la información genética del ADN al ribosoma","Silenciar genes"],ans:2,exp:"El <em class='em'>ARNm</em> actúa como intermediario, llevando la secuencia de bases del ADN (en forma de codones) al ribosoma para la síntesis proteica."},
+  {q:"¿Qué proceso produce ARN a partir de ADN?",opts:["Replicación","Traducción","Transcripción","Mitosis"],ans:2,exp:"La <em class='em'>transcripción</em> es el proceso que sintetiza ARN usando el ADN como molde, realizado por la ARN polimerasa en el núcleo."},
+  {q:"¿Qué tipo de ARN tiene forma de hoja de trébol?",opts:["ARN mensajero","ARN ribosómico","ARN de transferencia","microARN"],ans:2,exp:"El <em class='em'>ARNt (de transferencia)</em> tiene una estructura secundaria en forma de hoja de trébol. Transporta aminoácidos al ribosoma durante la traducción."},
+  {q:"¿Cuántas bases forman un codón en el ARNm?",opts:["1 base","2 bases","3 bases","4 bases"],ans:2,exp:"Un <em class='em'>codón</em> está formado por <em class='em'>3 bases nitrogenadas</em> (triplete). Existen 64 codones posibles que codifican los 20 aminoácidos más señales de inicio/parada."},
+  {q:"¿Cuál es el codón de inicio de la traducción?",opts:["UAA","UAG","AUG","UGA"],ans:2,exp:"El codón <em class='em'>AUG</em> es el codón de inicio. Codifica el aminoácido Metionina y señala el comienzo de la traducción en todos los organismos."},
+  {q:"¿Dónde ocurre la transcripción en células eucariotas?",opts:["Citoplasma","Ribosomas","Mitocondria","Núcleo celular"],ans:3,exp:"En células eucariotas, la transcripción ocurre en el <em class='em'>núcleo</em>. El ARN producido sale al citoplasma para ser traducido en los ribosomas."},
+  {q:"¿Qué tipo de ARN es el más abundante en la célula?",opts:["ARNm","ARNt","ARNr","microARN"],ans:2,exp:"El <em class='em'>ARNr (ribosómico)</em> constituye aproximadamente el 80% del ARN total de la célula, siendo el componente principal de los ribosomas."}
+];
+var qi=0,qscore=0;
+
+function renderQuiz(){
+  var inner=document.getElementById('quizInner');
+  if(qi>=qs.length){
+    var pct=Math.round(qscore/qs.length*100);
+    var msg=pct===100?'¡PERFECTA! Eres experta en ARN 🧬🎀':pct>=80?'¡Excelente! Dominas el ARN muy bien 💜':pct>=60?'¡Bien! Sigue repasando los tipos de ARN 🌟':'Vamos a repasar juntas el tema 📚';
+    inner.innerHTML='<div class="result-wrap"><div class="result-num">'+qscore+'/'+qs.length+'</div><div class="result-label">PUNTUACIÓN FINAL</div><div class="result-bar"><div class="result-fill" id="rf" style="width:0%"></div></div><div class="result-msg">'+msg+'</div><div class="result-hearts">💜🤍💜</div><button class="btn-retry" onclick="qi=0;qscore=0;renderQuiz()">🔄 Intentar de nuevo</button></div>';
+    setTimeout(function(){var f=document.getElementById('rf');if(f)f.style.width=pct+'%';},120);
+    return;
+  }
+  var q=qs[qi];
+  var dots=qs.map(function(_,i){return '<div class="qp-dot '+(i<qi?'done':i===qi?'current':'')+'"></div>';}).join('');
+  var optsHtml=q.opts.map(function(o,i){return '<button class="q-opt" onclick="ansQ('+i+')">'+o+'</button>';}).join('');
+  inner.innerHTML='<div class="quiz-prog">'+dots+'</div><div class="q-num">💜 PREGUNTA '+(qi+1)+' DE '+qs.length+'</div><div class="q-text">'+q.q+'</div><div class="q-options">'+optsHtml+'</div><div class="q-exp" id="qexp">'+q.exp+'</div><button class="q-next" id="qnxt" onclick="qi++;renderQuiz()">'+(qi+1<qs.length?'Siguiente 💜':'Ver resultado ✨')+'</button>';
+}
+
+function ansQ(c){
+  var q=qs[qi];
+  document.querySelectorAll('.q-opt').forEach(function(b){b.disabled=true;});
+  document.querySelectorAll('.q-opt')[q.ans].classList.add('correct');
+  if(c!==q.ans)document.querySelectorAll('.q-opt')[c].classList.add('wrong');
+  else qscore++;
+  document.getElementById('qexp').style.display='block';
+  document.getElementById('qnxt').style.display='inline-block';
+}
+renderQuiz();
+</script>
+</body>
+</html>

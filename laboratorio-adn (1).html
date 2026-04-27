@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memoria USB · ADN</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #080808;
+  --black2: #0f0f0f;
+  --silver: #d8d8e8;
+  --silver-bright: #f0f0ff;
+  --silver-dark: #8888a0;
+  --pink: #f472b6;
+  --pink-light: #fce7f3;
+  --pink-dark: #be185d;
+  --pink-glow: 0 0 16px #f472b688, 0 0 40px #f472b633;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--black);
+  color: var(--silver);
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+.sparkles-bg { position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden; }
+.sp {
+  position:absolute;
+  animation: twinkle var(--d,3s) ease-in-out infinite;
+  animation-delay: var(--delay,0s);
+  opacity:0;
+}
+@keyframes twinkle {
+  0%,100%{opacity:0;transform:scale(0.5)rotate(0deg)}
+  50%{opacity:1;transform:scale(1.2)rotate(20deg)}
+}
+.wrapper { position:relative;z-index:2;max-width:900px;margin:0 auto;padding:20px 16px 80px; }
+
+/* HEADER */
+header { text-align:center;padding:36px 20px 28px;position:relative; }
+.deco-border {
+  position:relative;
+  border:1.5px solid #444;
+  border-radius:32px;
+  padding:32px 20px 28px;
+  background:linear-gradient(160deg,#141414 0%,#0a0a0a 100%);
+  box-shadow:inset 0 0 60px #00000088;
+  overflow:visible;
+}
+.deco-border::before {
+  content:'';position:absolute;inset:5px;
+  border:1px solid #333;border-radius:28px;pointer-events:none;opacity:0.5;
+}
+.bow {
+  position:absolute;top:-30px;right:16px;
+  font-size:50px;
+  filter:drop-shadow(0 0 10px #f472b688);
+  animation:bowbounce 3s ease-in-out infinite;
+}
+@keyframes bowbounce{0%,100%{transform:rotate(-5deg)scale(1)}50%{transform:rotate(5deg)scale(1.05)}}
+.corner-heart { position:absolute;font-size:20px;filter:drop-shadow(0 0 6px #f472b6);animation:hb 1.4s ease-in-out infinite; }
+@keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.corner-heart.tl{top:14px;left:18px;}
+.corner-heart.bl{bottom:12px;left:24px;}
+.corner-heart.bc{bottom:-14px;left:50%;transform:translateX(-50%);}
+.group-badge {
+  font-size:11px;font-weight:700;letter-spacing:4px;color:var(--pink);
+  text-transform:uppercase;margin-bottom:10px;
+  filter:drop-shadow(0 0 6px var(--pink));
+}
+.metallic-title {
+  font-weight:900;
+  font-size:clamp(30px,8vw,62px);
+  background:linear-gradient(180deg,#ffffff 0%,#c8c8dc 30%,#888898 60%,#d8d8ee 80%,#ffffff 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:3px;line-height:1.1;
+  filter:drop-shadow(0 2px 8px #00000099);
+}
+.metallic-sub {
+  font-weight:900;font-size:clamp(14px,3vw,22px);
+  background:linear-gradient(180deg,#f9a8d4 0%,#f472b6 40%,#be185d 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:2px;margin-top:4px;
+}
+.subtitle-small { font-size:12px;color:var(--silver-dark);letter-spacing:2px;margin-top:10px; }
+.names-row { font-size:13px;font-weight:700;color:var(--silver-dark);letter-spacing:1px;margin-top:6px; }
+
+/* TABS */
+.tabs { display:flex;gap:10px;justify-content:center;margin:28px 0 22px;flex-wrap:wrap; }
+.tab-btn {
+  font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;
+  padding:10px 22px;border-radius:999px;border:1.5px solid var(--silver-dark);
+  background:#111;color:var(--silver-dark);cursor:pointer;letter-spacing:1px;
+  transition:all 0.2s;
+}
+.tab-btn:hover{border-color:var(--pink);color:var(--pink);box-shadow:var(--pink-glow);}
+.tab-btn.active{background:linear-gradient(135deg,#f472b6,#be185d);color:#fff;border-color:transparent;box-shadow:var(--pink-glow);}
+
+.section{display:none;}.section.active{display:block;}
+
+/* CARD */
+.card {
+  background:linear-gradient(160deg,#141414,#0c0c0c);
+  border:1.5px solid #2a2a2a;border-radius:20px;padding:28px 22px;
+  position:relative;overflow:hidden;
+}
+.card::before {
+  content:'';position:absolute;top:0;left:20%;right:20%;height:1.5px;
+  background:linear-gradient(90deg,transparent,var(--pink),var(--silver),var(--pink),transparent);
+  opacity:0.7;
+}
+.card-title {
+  font-weight:900;font-size:15px;
+  background:linear-gradient(90deg,#ffffff,#d8d8e8,#f9a8d4);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:2px;margin-bottom:20px;text-transform:uppercase;
+}
+
+/* EXPLORE */
+.explore-grid { display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start; }
+@media(max-width:580px){.explore-grid{grid-template-columns:1fr;}}
+canvas#dnaCanvas {
+  border:1.5px solid #2a2a2a;border-radius:16px;background:#050505;
+  width:100%;max-width:220px;height:auto;display:block;
+}
+.part-buttons{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.part-btn {
+  font-family:'Nunito',sans-serif;font-weight:700;font-size:12px;
+  padding:10px 14px;background:#111;border:1.5px solid #222;
+  border-radius:12px;color:var(--silver-dark);cursor:pointer;
+  text-align:left;transition:all 0.18s;display:flex;align-items:center;gap:8px;
+}
+.part-btn:hover,.part-btn.active{border-color:var(--pink);color:var(--pink-light);background:#1a0812;box-shadow:0 0 10px #f472b622;}
+.pbdot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.info-box {
+  background:#0a0a0a;border:1.5px solid #1f1f1f;border-left:3px solid var(--pink);
+  border-radius:12px;padding:14px 16px;min-height:130px;
+}
+.info-title {
+  font-weight:900;font-size:13px;
+  background:linear-gradient(90deg,#f9a8d4,#ffffff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:8px;letter-spacing:1px;
+}
+.info-text{font-size:12px;color:var(--silver-dark);line-height:1.8;}
+.info-text .hl{color:var(--pink);font-weight:700;}
+.info-default{font-size:12px;color:#444;text-align:center;padding-top:30px;}
+
+/* BUILD */
+.build-hint {
+  font-size:12px;color:var(--silver-dark);background:#0f0a10;
+  border:1px solid #2a1a2a;border-left:3px solid var(--pink);
+  border-radius:8px;padding:10px 14px;margin-bottom:20px;
+}
+.build-hint span{color:var(--pink);font-weight:700;}
+.bases-tray{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;}
+.base-chip {
+  font-weight:900;font-size:18px;width:56px;height:52px;border-radius:14px;
+  cursor:grab;user-select:none;display:flex;align-items:center;justify-content:center;
+  border:2px solid;transition:transform 0.15s,box-shadow 0.15s;letter-spacing:1px;
+}
+.base-chip:hover{transform:translateY(-4px) scale(1.08);}
+.base-chip:active{cursor:grabbing;transform:scale(0.94);}
+.chip-A{background:#1a0814;color:#f472b6;border-color:#f472b6;box-shadow:0 0 10px #f472b644;}
+.chip-T{background:#0f0f1a;color:#a78bfa;border-color:#a78bfa;box-shadow:0 0 10px #a78bfa44;}
+.chip-G{background:#0a1520;color:#60a5fa;border-color:#60a5fa;box-shadow:0 0 10px #60a5fa44;}
+.chip-C{background:#0a1a0c;color:#4ade80;border-color:#4ade80;box-shadow:0 0 10px #4ade8044;}
+.strand-area{display:flex;flex-direction:column;gap:12px;align-items:center;}
+.strand-row{display:flex;align-items:center;gap:8px;}
+.strand-given {
+  width:54px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:20px;border:2px solid;
+}
+.conn-hearts{font-size:10px;color:#333;display:flex;gap:2px;align-items:center;}
+.drop-zone {
+  width:54px;height:48px;border:2px dashed #2a2a2a;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:#333;transition:all 0.15s;cursor:pointer;
+}
+.drop-zone.drag-over{border-color:var(--pink);background:#1a0814;color:var(--pink);box-shadow:0 0 12px #f472b633;}
+.drop-zone.correct{border-style:solid;font-weight:900;font-size:20px;}
+.drop-zone.wrong{border-style:solid;border-color:#ff4466;background:#1a000a;color:#ff4466;animation:shake 0.3s;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.build-msg{text-align:center;margin-top:18px;font-size:13px;color:var(--silver-dark);min-height:28px;font-weight:700;}
+.build-msg.success{
+  background:linear-gradient(90deg,#f9a8d4,#ffffff,#f9a8d4);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-size:15px;filter:drop-shadow(0 0 8px #f472b6);
+}
+.btn-reset {
+  display:block;margin:16px auto 0;padding:10px 28px;
+  font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;
+  border-radius:999px;border:1.5px solid var(--silver-dark);
+  background:transparent;color:var(--silver);cursor:pointer;letter-spacing:1px;transition:all 0.15s;
+}
+.btn-reset:hover{border-color:var(--pink);color:var(--pink);box-shadow:var(--pink-glow);}
+
+/* QUIZ */
+.quiz-prog{display:flex;gap:5px;margin-bottom:20px;}
+.qp-dot{flex:1;height:4px;border-radius:2px;background:#1f1f1f;transition:background 0.3s;}
+.qp-dot.done{background:linear-gradient(90deg,#f472b6,#be185d);}
+.qp-dot.current{background:var(--silver);}
+.q-num{font-size:11px;color:var(--silver-dark);margin-bottom:10px;letter-spacing:2px;font-weight:700;}
+.q-text{font-size:16px;font-weight:700;color:var(--silver-bright);margin-bottom:18px;line-height:1.5;}
+.q-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:480px){.q-options{grid-template-columns:1fr;}}
+.q-opt {
+  padding:12px 14px;background:#111;border:1.5px solid #222;border-radius:12px;
+  color:var(--silver-dark);font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;
+  cursor:pointer;text-align:left;transition:all 0.15s;line-height:1.4;
+}
+.q-opt:hover:not(:disabled){border-color:var(--pink);color:var(--pink-light);background:#1a0812;}
+.q-opt.correct{border-color:#4ade80;background:#0a1a0c;color:#86efac;}
+.q-opt.wrong{border-color:#f472b6;background:#1a0814;color:#f9a8d4;}
+.q-exp {
+  margin-top:14px;padding:12px 16px;background:#0f0812;
+  border-left:3px solid var(--pink);border-radius:0 10px 10px 0;
+  font-size:12px;color:var(--silver-dark);line-height:1.7;display:none;
+}
+.q-exp .em{color:var(--pink);font-weight:700;}
+.q-next {
+  margin-top:14px;padding:10px 28px;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;
+  border-radius:999px;background:linear-gradient(135deg,#f472b6,#be185d);
+  color:#fff;border:none;cursor:pointer;display:none;letter-spacing:1px;
+  box-shadow:var(--pink-glow);transition:transform 0.1s;
+}
+.q-next:hover{transform:scale(1.04);}
+.result-wrap{text-align:center;padding:36px 10px;}
+.result-num {
+  font-weight:900;font-size:72px;
+  background:linear-gradient(180deg,#ffffff 0%,#f9a8d4 40%,#f472b6 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 16px #f472b688);line-height:1;
+}
+.result-label{font-size:11px;color:var(--silver-dark);letter-spacing:3px;margin-top:6px;}
+.result-bar{height:6px;background:#1a1a1a;border-radius:3px;max-width:260px;margin:20px auto;overflow:hidden;}
+.result-fill{height:100%;background:linear-gradient(90deg,#f472b6,#be185d);border-radius:3px;transition:width 1.2s ease;box-shadow:0 0 8px #f472b6;}
+.result-msg{font-size:15px;font-weight:700;color:var(--silver);margin-top:8px;line-height:1.4;}
+.result-hearts{font-size:22px;margin-top:10px;animation:hb 1s ease-in-out infinite;}
+.btn-retry {
+  margin-top:24px;padding:12px 36px;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;
+  border-radius:999px;background:linear-gradient(135deg,#f472b6,#be185d);
+  color:#fff;border:none;cursor:pointer;box-shadow:var(--pink-glow);letter-spacing:1px;transition:transform 0.15s;
+}
+.btn-retry:hover{transform:scale(1.05);}
+.footer{text-align:center;margin-top:50px;font-size:11px;color:#333;letter-spacing:2px;}
+.footer span{color:var(--pink);}
+</style>
+</head>
+<body>
+<div class="sparkles-bg" id="spbg"></div>
+<div class="wrapper">
+
+<header>
+  <div class="deco-border">
+    <div class="bow">🎀</div>
+    <div class="corner-heart tl">🤍</div>
+    <div class="corner-heart bl">🩷</div>
+    <div class="group-badge">✦ GRUPO #1 · BIOLOGÍA · 4TO A INFORMÁTICA ✦</div>
+    <div class="metallic-title">MEMORIA USB</div>
+    <div class="metallic-title" style="font-size:clamp(26px,6vw,52px);">· ADN ·</div>
+    <div class="metallic-sub">LABORATORIO INTERACTIVO</div>
+    <div class="subtitle-small">ÁCIDO DESOXIRRIBONUCLEICO — 2026</div>
+    <div style="margin-top:16px;display:flex;flex-direction:column;gap:6px;">
+      <div class="names-row">🩷 DARLENY MARTINEZ &nbsp;·&nbsp; 🤍 DANNA CASTILLO &nbsp;·&nbsp; 🩷 SEYDI FELIZ</div>
+      <div class="names-row">🤍 KIMBERLY ANDRÉ &nbsp;·&nbsp; 🩷 BELINDA FLORENTINO</div>
+    </div>
+    <div class="corner-heart bc">🩷</div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('explore',this)">🔬 EXPLORAR</button>
+  <button class="tab-btn" onclick="switchTab('build',this)">🧩 CONSTRUIR</button>
+  <button class="tab-btn" onclick="switchTab('quiz',this)">📝 QUIZ</button>
+</div>
+
+<!-- EXPLORAR -->
+<div id="explore" class="section active">
+  <div class="card">
+    <div class="card-title">🧬 Estructura del ADN — Selecciona una parte</div>
+    <div class="explore-grid">
+      <div><canvas id="dnaCanvas" width="220" height="360"></canvas></div>
+      <div>
+        <div class="part-buttons">
+          <button class="part-btn" onclick="showInfo('helice',this)"><span class="pbdot" style="background:#f472b6"></span>DOBLE HÉLICE</button>
+          <button class="part-btn" onclick="showInfo('AT',this)"><span class="pbdot" style="background:#f9a8d4"></span>PAR A — T</button>
+          <button class="part-btn" onclick="showInfo('GC',this)"><span class="pbdot" style="background:#a78bfa"></span>PAR G — C</button>
+          <button class="part-btn" onclick="showInfo('fosfato',this)"><span class="pbdot" style="background:#60a5fa"></span>FOSFATO-AZÚCAR</button>
+          <button class="part-btn" onclick="showInfo('antipar',this)"><span class="pbdot" style="background:#4ade80"></span>ANTIPARALELISMO</button>
+          <button class="part-btn" onclick="showInfo('chargaff',this)"><span class="pbdot" style="background:#fbbf24"></span>REGLA DE CHARGAFF</button>
+        </div>
+        <div class="info-box" id="infoBox">
+          <div class="info-default">🩷 Haz clic en una parte para ver la información</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BUILD -->
+<div id="build" class="section">
+  <div class="card">
+    <div class="card-title">🩷 Completa la cadena complementaria</div>
+    <div class="build-hint">💡 <span>INSTRUCCIÓN:</span> Arrastra la base correcta al lado derecho de cada par. Recuerda: <span>A ↔ T</span> &nbsp;|&nbsp; <span>G ↔ C</span></div>
+    <div class="bases-tray" id="basesTray">
+      <div class="base-chip chip-A" draggable="true" data-base="A">A</div>
+      <div class="base-chip chip-T" draggable="true" data-base="T">T</div>
+      <div class="base-chip chip-G" draggable="true" data-base="G">G</div>
+      <div class="base-chip chip-C" draggable="true" data-base="C">C</div>
+    </div>
+    <div class="strand-area" id="strandArea"></div>
+    <div class="build-msg" id="buildMsg">🩷 0 / 6 pares completados</div>
+    <button class="btn-reset" onclick="initBuild()">🔄 Reiniciar</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+  <div class="card">
+    <div class="card-title">🩷 Evaluación — ¿Cuánto sabes del ADN?</div>
+    <div id="quizInner"></div>
+  </div>
+</div>
+
+<div class="footer">✦ <span>MEMORIA USB · ADN</span> · GRUPO #1 · BIOLOGÍA 2026 ✦</div>
+</div>
+
+<script>
+// SPARKLES
+(function(){
+  const c=document.getElementById('spbg');
+  const syms=['✦','✧','⋆','*','✩','·','❋'];
+  for(let i=0;i<30;i++){
+    const s=document.createElement('div');
+    s.className='sp';
+    s.textContent=syms[Math.floor(Math.random()*syms.length)];
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:${Math.random()*5}s;font-size:${8+Math.random()*14}px;color:${Math.random()>0.5?'#f472b6':'#d8d8e8'};`;
+    c.appendChild(s);
+  }
+})();
+
+// TABS
+function switchTab(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// DNA CANVAS
+const cvs=document.getElementById('dnaCanvas');
+const ctx=cvs.getContext('2d');
+let frame=0;
+const seq=['A','T','G','C','A','G','T','C','A','G'];
+const comp={A:'T',T:'A',G:'C',C:'G'};
+const colB={A:'#f472b6',T:'#a78bfa',G:'#60a5fa',C:'#4ade80'};
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
+function drawDNA(t){
+  ctx.clearRect(0,0,220,360);
+  const cx=110,amp=52,rh=33,sy=18,rows=10;
+  for(let i=0;i<rows;i++){
+    const y=sy+i*rh+rh/2,ph=(t*0.018)+i*0.62;
+    const x1=cx+Math.sin(ph)*amp,x2=cx-Math.sin(ph)*amp;
+    const b=seq[i],p=comp[b];
+    ctx.save();ctx.strokeStyle='rgba(255,255,255,0.06)';ctx.lineWidth=1;ctx.setLineDash([3,4]);
+    ctx.beginPath();ctx.moveTo(x1+16,y);ctx.lineTo(x2-16,y);ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    [[x1,b],[x2,p]].forEach(([x,base])=>{
+      ctx.save();ctx.fillStyle=colB[base]+'22';ctx.strokeStyle=colB[base];ctx.lineWidth=1.5;
+      rr(ctx,x-17,y-11,34,22,7);ctx.fill();ctx.stroke();
+      ctx.fillStyle=colB[base];ctx.font='bold 14px Nunito,sans-serif';
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(base,x,y+1);ctx.restore();
+    });
+  }
+  ctx.save();ctx.lineWidth=2.5;ctx.lineCap='round';
+  [[1,'rgba(244,114,182,0.5)'],[-1,'rgba(167,139,250,0.5)']].forEach(([dir,col])=>{
+    ctx.strokeStyle=col;ctx.beginPath();
+    for(let i=0;i<rows;i++){const y=sy+i*rh+rh/2,x=cx+Math.sin((t*0.018)+i*0.62)*amp*dir;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.stroke();
+  });
+  ctx.restore();
+  ctx.save();ctx.font="9px 'Nunito',sans-serif";ctx.fillStyle='#4a4a6a';
+  ctx.textAlign='left';ctx.fillText("5'→3'",2,12);ctx.textAlign='right';ctx.fillText("3'→5'",218,12);ctx.restore();
+  frame++;requestAnimationFrame(()=>drawDNA(frame));
+}
+drawDNA(0);
+
+// INFO DATA
+const infoData={
+  helice:{title:'🌀 Doble Hélice',text:'La estructura del ADN es una <span class="hl">doble hélice</span> formada por dos cadenas antiparalelas enrolladas. Descubierta en <span class="hl">1953</span> por Watson y Crick. Diámetro ~2 nm. Un giro cada 10 pares de bases.'},
+  AT:{title:'💗 Par A — T (Adenina · Timina)',text:'La Adenina siempre se une con la Timina mediante <span class="hl">2 puentes de hidrógeno</span> (Regla de Chargaff). En el ARN, la Timina es reemplazada por <span class="hl">Uracilo (U)</span>. Par menos estable que G-C.'},
+  GC:{title:'💜 Par G — C (Guanina · Citosina)',text:'La Guanina se une con la Citosina mediante <span class="hl">3 puentes de hidrógeno</span>. Es el par más estable. Mayor %G-C = mayor temperatura de <span class="hl">desnaturalización</span>.'},
+  fosfato:{title:'💙 Esqueleto Fosfato-Azúcar',text:'Forma el "esqueleto" de cada cadena alternando <span class="hl">fosfato</span> y <span class="hl">desoxirribosa</span> (5C). Las bases apuntan hacia el interior. Define los extremos 5\' y 3\'.'},
+  antipar:{title:'💚 Antiparalelismo',text:'Las cadenas corren en <span class="hl">direcciones opuestas</span>: una 5\'→3\' y la otra 3\'→5\'. La ADN polimerasa solo sintetiza en dirección <span class="hl">5\'→3\'</span>, generando la cadena rezagada.'},
+  chargaff:{title:'⭐ Regla de Chargaff',text:'Enunciada por Erwin Chargaff (~1950): <span class="hl">%A = %T</span> y <span class="hl">%G = %C</span> en cualquier organismo. Fue clave para descubrir el emparejamiento de bases y la doble hélice.'}
+};
+function showInfo(key,btn){
+  document.querySelectorAll('.part-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  const d=infoData[key];
+  document.getElementById('infoBox').innerHTML=`<div class="info-title">${d.title}</div><div class="info-text">${d.text}</div>`;
+}
+
+// BUILD
+const strands=[{g:'A',a:'T'},{g:'G',a:'C'},{g:'T',a:'A'},{g:'C',a:'G'},{g:'G',a:'C'},{g:'A',a:'T'}];
+const cCol={A:'#f472b6',T:'#a78bfa',G:'#60a5fa',C:'#4ade80'};
+const cBg={A:'#1a0814',T:'#0f0f1a',G:'#0a1520',C:'#0a1a0c'};
+let draggedBase=null,locked=[],buildOk=0;
+
+function initBuild(){
+  buildOk=0;locked=new Array(strands.length).fill(false);
+  document.getElementById('buildMsg').textContent='🩷 0 / 6 pares completados';
+  document.getElementById('buildMsg').className='build-msg';
+  const area=document.getElementById('strandArea');area.innerHTML='';
+  strands.forEach((s,i)=>{
+    const row=document.createElement('div');row.className='strand-row';
+    const giv=document.createElement('div');giv.className='strand-given';
+    giv.style.cssText=`background:${cBg[s.g]};border-color:${cCol[s.g]};color:${cCol[s.g]};font-family:'Nunito',sans-serif;font-weight:900;font-size:20px;`;
+    giv.textContent=s.g;
+    const conn=document.createElement('div');conn.className='conn-hearts';conn.innerHTML='🩷🩷🩷';
+    const dz=document.createElement('div');dz.className='drop-zone';dz.id='dz'+i;dz.dataset.ans=s.a;dz.textContent='?';
+    dz.addEventListener('dragover',e=>{e.preventDefault();if(!locked[i])dz.classList.add('drag-over');});
+    dz.addEventListener('dragleave',()=>dz.classList.remove('drag-over'));
+    dz.addEventListener('drop',e=>{e.preventDefault();handleDrop(i,dz,s.a);});
+    row.appendChild(giv);row.appendChild(conn);row.appendChild(dz);area.appendChild(row);
+  });
+  document.querySelectorAll('.base-chip').forEach(c=>{c.ondragstart=()=>{draggedBase=c.dataset.base;};});
+}
+function handleDrop(i,dz,ans){
+  dz.classList.remove('drag-over');
+  if(locked[i]||!draggedBase)return;
+  if(draggedBase===ans){
+    dz.textContent=draggedBase;dz.className='drop-zone correct';
+    dz.style.cssText=`border-style:solid;border-color:${cCol[draggedBase]};background:${cBg[draggedBase]};color:${cCol[draggedBase]};box-shadow:0 0 10px ${cCol[draggedBase]}44;font-weight:900;font-size:20px;font-family:'Nunito',sans-serif;`;
+    locked[i]=true;buildOk++;
+    const msg=document.getElementById('buildMsg');
+    if(buildOk===strands.length){msg.className='build-msg success';msg.textContent='✨ ¡CADENA COMPLEMENTARIA COMPLETA! 🎀✨';}
+    else msg.textContent=`🩷 ${buildOk} / 6 pares completados`;
+  } else {
+    dz.textContent=draggedBase+'✗';dz.className='drop-zone wrong';
+    setTimeout(()=>{dz.textContent='?';dz.className='drop-zone';},900);
+  }
+  draggedBase=null;
+}
+initBuild();
+
+// QUIZ
+const qs=[
+  {q:"¿Cuál es la base complementaria de la Adenina (A) en el ADN?",opts:["Citosina (C)","Guanina (G)","Timina (T)","Uracilo (U)"],ans:2,exp:"La Adenina se empareja con la <em class='em'>Timina</em> mediante 2 puentes de hidrógeno. En el ARN se une con Uracilo (U)."},
+  {q:"¿Cuántas cadenas forman la doble hélice del ADN?",opts:["Una cadena","Dos cadenas antiparalelas","Tres cadenas en espiral","Cuatro cadenas"],ans:1,exp:"El ADN está formado por <em class='em'>dos cadenas antiparalelas</em> enrolladas entre sí (Watson & Crick, 1953)."},
+  {q:"¿Qué tipo de enlace mantiene unidas las bases nitrogenadas?",opts:["Enlace covalente","Enlace iónico","Puentes de hidrógeno","Enlace metálico"],ans:2,exp:"Las bases se unen mediante <em class='em'>puentes de hidrógeno</em>: 2 en A-T y 3 en G-C."},
+  {q:"El par G — C forma _____ puentes de hidrógeno",opts:["1 puente","2 puentes","3 puentes","4 puentes"],ans:2,exp:"El par G-C forma <em class='em'>3 puentes de hidrógeno</em>, siendo más estable térmicamente que A-T (2 puentes)."},
+  {q:"¿Cuál es el azúcar del ADN?",opts:["Ribosa","Fructosa","Glucosa","Desoxirribosa"],ans:3,exp:"El ADN contiene <em class='em'>desoxirribosa</em> (sin OH en carbono 2'). El ARN tiene ribosa."},
+  {q:"¿Qué dice la Regla de Chargaff?",opts:["El ADN es circular","A+T = G+C siempre","La cantidad de A = T y G = C","El ADN se replica 3'→5'"],ans:2,exp:"Chargaff descubrió que <em class='em'>%A = %T</em> y <em class='em'>%G = %C</em> en cualquier organismo."},
+  {q:"¿En qué dirección sintetiza el ADN la ADN polimerasa?",opts:["3' → 5'","5' → 3'","Ambas direcciones","Aleatoriamente"],ans:1,exp:"La ADN polimerasa solo agrega nucleótidos en el extremo 3'-OH, sintetizando siempre en dirección <em class='em'>5' → 3'</em>."},
+  {q:"¿Cuál es la función principal del ADN?",opts:["Producir energía","Almacenar información genética","Transportar oxígeno","Catalizar reacciones"],ans:1,exp:"El ADN <em class='em'>almacena y transmite la información genética</em> en la secuencia de sus bases nitrogenadas."},
+];
+let qi=0,qscore=0;
+function renderQuiz(){
+  const inner=document.getElementById('quizInner');
+  if(qi>=qs.length){
+    const pct=Math.round(qscore/qs.length*100);
+    const msg=pct===100?'¡PERFECTA! Eres experta en ADN 🧬🎀':pct>=75?'¡Muy bien! Tienes excelentes conocimientos 🩷':pct>=50?'¡Buen intento! Sigue repasando 💪':'Vamos a repasar juntas el tema 📚';
+    inner.innerHTML=`<div class="result-wrap"><div class="result-num">${qscore}/${qs.length}</div><div class="result-label">PUNTUACIÓN FINAL</div><div class="result-bar"><div class="result-fill" id="rf" style="width:0%"></div></div><div class="result-msg">${msg}</div><div class="result-hearts">🩷🤍🩷</div><button class="btn-retry" onclick="qi=0;qscore=0;renderQuiz()">🔄 Intentar de nuevo</button></div>`;
+    setTimeout(()=>{const f=document.getElementById('rf');if(f)f.style.width=pct+'%';},120);
+    return;
+  }
+  const q=qs[qi];
+  const dots=qs.map((_,i)=>`<div class="qp-dot ${i<qi?'done':i===qi?'current':''}"></div>`).join('');
+  inner.innerHTML=`<div class="quiz-prog">${dots}</div><div class="q-num">🩷 PREGUNTA ${qi+1} DE ${qs.length}</div><div class="q-text">${q.q}</div><div class="q-options">${q.opts.map((o,i)=>`<button class="q-opt" onclick="ansQ(${i})">${o}</button>`).join('')}</div><div class="q-exp" id="qexp">${q.exp}</div><button class="q-next" id="qnxt" onclick="qi++;renderQuiz()">${qi+1<qs.length?'Siguiente 🩷':'Ver resultado ✨'}</button>`;
+}
+function ansQ(c){
+  const q=qs[qi];
+  document.querySelectorAll('.q-opt').forEach(b=>b.disabled=true);
+  document.querySelectorAll('.q-opt')[q.ans].classList.add('correct');
+  if(c!==q.ans)document.querySelectorAll('.q-opt')[c].classList.add('wrong');
+  else qscore++;
+  document.getElementById('qexp').style.display='block';
+  document.getElementById('qnxt').style.display='inline-block';
+}
+renderQuiz();
+</script>
+</body>
+</html>
